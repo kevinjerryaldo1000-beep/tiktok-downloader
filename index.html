@@ -87,9 +87,13 @@ go.onclick=async()=>{
   const hd=abs(d.hdplay),sd=abs(d.play),mp3=abs(d.music);
   hasil.innerHTML=(d.cover?'<p><img src="'+abs(d.cover)+'"></p>':'')
    +'<p>'+(d.title||'')+'</p>'
-   +(hd?'<a class="btn" href="'+hd+'" download>⬇ Download HD Tanpa Watermark</a>':'')
+   +(hd?'<a class="btn" id="btnHD" href="'+hd+'" download>⬇ Download HD Tanpa Watermark</a>':'')
    +(sd?'<a class="btn alt" href="'+sd+'" download>⬇ Download Biasa Tanpa Watermark</a>':'')
    +(mp3?'<a class="btn alt" href="'+mp3+'" download>🎵 Download Musik MP3</a>':'');
+   const b=document.getElementById('btnHD');
+   if(b&&IKLAN.linkHD&&IKLAN.linkHD.trim()){let kena=false;
+    b.onclick=e=>{if(!kena){kena=true;window.open(IKLAN.linkHD.trim(),'_blank');
+      e.preventDefault();b.textContent='⬇ Klik Lagi Untuk Download HD';}};}
  }catch(e){hasil.innerHTML='<p style="color:#fe2c55">Gagal: '+e.message+'. Coba lagi sebentar.</p>'}
  go.disabled=false;go.textContent='Download';
 };
