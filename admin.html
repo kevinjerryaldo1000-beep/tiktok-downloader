@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Iklan KVN Downloader</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0b10;color:#f5f5f7;margin:0}.wrap{max-width:560px;margin:auto;padding:22px 18px}
+.card{background:#16161f;border:1px solid #262633;border-radius:18px;padding:22px;margin:14px 0}
+input,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #33334a;border-radius:12px;background:#0f0f16;color:#fff;box-sizing:border-box}
+label{font-size:14px;font-weight:600}button{background:linear-gradient(90deg,#25f4ee,#fe2c55);color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;width:100%;cursor:pointer}
+.small{font-size:13px;opacity:.7;word-break:break-all}</style></head><body><div class="wrap">
+<div class="card"><h2>Admin Iklan</h2>
+<p class="small">Isi kode iklan Adsterra di sini, klik simpan, langsung masuk repo dan web update ±1 menit. Tanpa buka repo.</p>
+<label>Token GitHub</label><input id="token" type="password" placeholder="github_pat_...">
+<p class="small">Token yang sama kayak admin undangan, tapi repo tiktok-downloader juga harus dipilih waktu buat token. Tersimpan di browser ini saja.</p></div>
+<form id="f" class="card">
+<label>Link iklan tombol HD (direct link Adsterra)</label>
+<input name="linkHD" placeholder="https://...">
+<label>Kode iklan atas (banner)</label><textarea name="atas" rows="4"></textarea>
+<label>Kode iklan bawah (banner)</label><textarea name="bawah" rows="4"></textarea>
+<label>Kode popunder / social bar</label><textarea name="popunder" rows="4"></textarea>
+<button>Simpan Iklan</button><div id="hasil"></div></form></div>
+<script>
+const REPO='kevinjerryaldo1000-beep/tiktok-downloader';
+token.value=localStorage.getItem('ghtoken')||'';
+f.onsubmit=async e=>{e.preventDefault();hasil.innerHTML='<p>Menyimpan...</p>';
+ const o=Object.fromEntries(new FormData(e.target));
+ const isi='// Pengaturan iklan KVN Downloader - diedit lewat halaman admin\nconst IKLAN = {\n'
+  +'  atas: `'+o.atas+'`,\n  bawah: `'+o.bawah+'`,\n  popunder: `'+o.popunder+'`,\n  linkHD: `'+o.linkHD+'`\n};\n';
+ const tk=token.value.trim();localStorage.setItem('ghtoken',tk);
+ const H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};
+ try{
+  const cur=await (await fetch(`https://api.github.com/repos/${REPO}/contents/iklan.js`,{headers:H})).json();
+  const body={message:'Update iklan lewat admin',content:btoa(unescape(encodeURIComponent(isi))),sha:cur.sha};
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/iklan.js`,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  if(!r.ok)throw new Error((await r.json()).message);
+  hasil.innerHTML='<p><b>Berhasil!</b> Iklan kesimpan, web update ±1 menit.</p>';
+ }catch(err){hasil.innerHTML='<p style="color:#fe2c55">Gagal: '+err.message+'. Cek tokennya, repo tiktok-downloader harus ikut dipilih.</p>'}};
+</script></body></html>
