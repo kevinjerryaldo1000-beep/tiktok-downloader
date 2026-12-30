@@ -16,5 +16,5 @@ const IKLAN = {
 
   // Link iklan (direct link Adsterra) yang dibuka saat tombol HD ditekan.
   // Kosongkan kalau tombol HD mau langsung download.
-  linkHD: ``
+  linkHD: `https://linkcontoh.com`
 };
