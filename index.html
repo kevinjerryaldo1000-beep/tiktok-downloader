@@ -80,13 +80,13 @@ go.onclick=async()=>{
  const u=url.value.trim();if(!u)return alert('Tempel link TikTok dulu');
  go.disabled=true;go.textContent='Memproses...';hasil.innerHTML='';
  try{
-  const r=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(u));
+  const r=await fetch('https://www.tikwm.com/api/?hd=1&url='+encodeURIComponent(u));
   const j=await r.json();
   if(!j.data)throw new Error('Video tidak ditemukan, cek link-nya');
-  const d=j.data, abs=p=>p?('https://www.tikwm.com'+p):null;
+  const d=j.data, abs=p=>p?(p.startsWith('http')?p:'https://www.tikwm.com'+p):null;
   const hd=abs(d.hdplay),sd=abs(d.play),mp3=abs(d.music);
   hasil.innerHTML=(d.cover?'<p><img src="'+abs(d.cover)+'"></p>':'')
-   +'<p>'+(d.title||'')+'</p>'
+   +'<p>'+((d.title||'').slice(0,120))+((d.title||'').length>120?'...':'')+'</p>'
    +(hd?'<a class="btn" id="btnHD" href="'+hd+'" download>⬇ Download HD Tanpa Watermark</a>':'')
    +(sd?'<a class="btn alt" href="'+sd+'" download>⬇ Download Biasa Tanpa Watermark</a>':'')
    +(mp3?'<a class="btn alt" href="'+mp3+'" download>🎵 Download Musik MP3</a>':'');
